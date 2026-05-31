@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Full Stack Developer Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0d0d0d;
+      --card: #161616;
+      --border: #2a2a2a;
+      --accent: #f0e040;
+      --accent2: #40c4f0;
+      --accent3: #f07040;
+      --text: #e8e8e8;
+      --muted: #888;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(13,13,13,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    nav .logo {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      color: var(--accent);
+      letter-spacing: -0.5px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    nav ul a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 500;
+      padding: 5px 12px;
+      border-radius: 20px;
+      border: 1px solid transparent;
+      transition: all 0.2s;
+    }
+
+    nav ul a:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--card);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 90vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(240,224,64,0.07) 0%, transparent 70%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(240,224,64,0.1);
+      border: 1px solid rgba(240,224,64,0.25);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.05;
+      max-width: 780px;
+      margin-bottom: 22px;
+      letter-spacing: -1px;
+    }
+
+    .hero h1 span { color: var(--accent); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 520px;
+      margin-bottom: 40px;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .btn-primary:hover { background: #ffe000; transform: translateY(-1px); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-ghost:hover { border-color: #555; background: var(--card); }
+
+    /* SECTION LAYOUT */
+    section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 80px 24px;
+    }
+
+    .section-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 14px;
+      line-height: 1.1;
+    }
+
+    .section-intro {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 48px;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 24px;
+      transition: border-color 0.2s;
+    }
+
+    .card:hover { border-color: #444; }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .card-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+
+    .icon-yellow { background: rgba(240,224,64,0.12); }
+    .icon-blue   { background: rgba(64,196,240,0.12); }
+    .icon-orange { background: rgba(240,112,64,0.12); }
+    .icon-green  { background: rgba(80,220,140,0.12); }
+    .icon-purple { background: rgba(160,100,240,0.12); }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .card p { color: #bbb; font-size: 0.95rem; margin-bottom: 14px; }
+
+    /* KEY POINTS */
+    .points {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .point {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.9rem;
+      color: #ccc;
+    }
+
+    .point-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      margin-top: 7px;
+      flex-shrink: 0;
+      background: var(--accent);
+    }
+
+    /* CODE BLOCK */
+    .code-block {
+      background: #111;
+      border: 1px solid #222;
+      border-radius: 10px;
+      padding: 18px 20px;
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: #ccc;
+      overflow-x: auto;
+      margin: 16px 0;
+      line-height: 1.6;
+    }
+
+    .code-block .kw  { color: #f07040; }
+    .code-block .tag { color: #40c4f0; }
+    .code-block .str { color: #f0e040; }
+    .code-block .cm  { color: #666; font-style: italic; }
+    .code-block .fn  { color: #a0e080; }
+
+    /* DEMO BOX */
+    .demo-box {
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      margin-top: 16px;
+      background: rgba(255,255,255,0.02);
+    }
+
+    .demo-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    /* BOOTSTRAP DEMO */
+    .bs-demo {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .bs-btn {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .bs-btn-primary { background: #0d6efd; color: #fff; }
+    .bs-btn-success { background: #198754; color: #fff; }
+    .bs-btn-danger  { background: #dc3545; color: #fff; }
+    .bs-btn-warning { background: #ffc107; color: #000; }
+
+    .bs-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .bs-col {
+      background: rgba(64,196,240,0.1);
+      border: 1px solid rgba(64,196,240,0.2);
+      border-radius: 6px;
+      padding: 8px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--accent2);
+    }
+
+    /* JS DEMO */
+    #js-counter-val {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      display: block;
+      text-align: center;
+      margin: 10px 0;
+    }
+
+    .js-btns {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .js-btn {
+      padding: 9px 20px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: all 0.15s;
+    }
+
+    .js-btn:hover { background: #1e1e1e; border-color: #555; }
+
+    /* COLOR DEMO */
+    .color-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 10px 0;
+    }
+
+    .color-swatch {
+      width: 50px; height: 50px;
+      border-radius: 8px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 4px;
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.8);
+      font-weight: 600;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 50px 24px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    footer span { color: var(--accent); }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      nav { padding: 12px 16px; }
+      .bs-grid { grid-template-columns: repeat(2,1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">📁 My ePortfolio</div>
+  <ul>
+    <li><a href="#fullstack">Full Stack</a></li>
+    <li><a href="#html">HTML</a></li>
+    <li><a href="#css">CSS</a></li>
+    <li><a href="#bootstrap">Bootstrap</a></li>
+    <li><a href="#javascript">JavaScript</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">Junior Full Stack Developer</div>
+  <h1>My Web Development <span>ePortfolio</span></h1>
+  <p>A simple showcase of what I have learned — from writing my first HTML tag to building interactive web pages.</p>
+  <div class="hero-btns">
+    <a href="#fullstack" class="btn btn-primary">See My Work ↓</a>
+    <a href="#javascript" class="btn btn-ghost">Jump to JS Demo</a>
+  </div>
+</div>
+
+<hr class="divider"/>
+
+<!-- SECTION 1: FULL STACK -->
+<section id="fullstack">
+  <div class="section-label reveal">Section 1</div>
+  <h2 class="section-title reveal">What is Full Stack Development?</h2>
+  <p class="section-intro reveal">In simple words — a full stack developer can build both the part you see AND the part you don't see on a website.</p>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-yellow">🖼️</div>
+      <div class="card-title">Frontend — What You See</div>
+    </div>
+    <p>This is everything visible on a website — buttons, images, text, menus. It is built using <strong>HTML</strong>, <strong>CSS</strong>, and <strong>JavaScript</strong>. Think of it as the shop window that customers look at.</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-blue">⚙️</div>
+      <div class="card-title">Backend — What Works Behind the Scenes</div>
+    </div>
+    <p>This is the hidden part — the server, the database, the logic. When you log into a website, the backend checks your password. Built using languages like <strong>Node.js</strong>, <strong>Python</strong>, or <strong>PHP</strong>.</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-orange">🧑‍💻</div>
+      <div class="card-title">Full Stack = Both Together</div>
+    </div>
+    <p>A full stack developer can do both jobs. They can design the page AND connect it to a database. This makes them very useful for companies, especially small ones that need one person to do everything.</p>
+    <div class="points">
+      <div class="point"><div class="point-dot"></div><span>They write code for what users see (frontend)</span></div>
+      <div class="point"><div class="point-dot"></div><span>They write code for what runs on the server (backend)</span></div>
+      <div class="point"><div class="point-dot"></div><span>They connect websites to databases to store information</span></div>
+      <div class="point"><div class="point-dot"></div><span>They test and fix problems in both areas</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SECTION 2: HTML -->
+<section id="html">
+  <div class="section-label reveal">Section 2</div>
+  <h2 class="section-title reveal">HTML</h2>
+  <p class="section-intro reveal">HTML is the skeleton of every website. It tells the browser what content to show — headings, paragraphs, images, and links.</p>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-orange">🏗️</div>
+      <div class="card-title">What is HTML?</div>
+    </div>
+    <p>HTML stands for <strong>HyperText Markup Language</strong>. It uses "tags" (words inside angle brackets) to tell the browser what each piece of content is. For example, <code style="color:var(--accent2)">&lt;h1&gt;</code> means a big heading, and <code style="color:var(--accent2)">&lt;p&gt;</code> means a paragraph.</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-yellow">💡</div>
+      <div class="card-title">Basic HTML Example</div>
+    </div>
+    <p>This is how a simple web page looks in HTML:</p>
+    <div class="code-block">
+<span class="cm">&lt;!-- Basic structure of every web page --&gt;</span><br>
+<span class="tag">&lt;html&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;head&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;title&gt;</span>My Page<span class="tag">&lt;/title&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/head&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;body&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;h1&gt;</span>Hello World!<span class="tag">&lt;/h1&gt;</span>  <span class="cm">&lt;!-- big heading --&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;p&gt;</span>This is a paragraph.<span class="tag">&lt;/p&gt;</span><br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="tag">&lt;a href=</span><span class="str">"https://google.com"</span><span class="tag">&gt;</span>Click me<span class="tag">&lt;/a&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;/body&gt;</span><br>
+<span class="tag">&lt;/html&gt;</span>
+    </div>
+
+    <div class="demo-box">
+      <div class="demo-label">⬇ Live Result of that code</div>
+      <h2 style="font-family:serif; color:var(--text); margin-bottom:6px;">Hello World!</h2>
+      <p style="color:#bbb; margin-bottom:8px;">This is a paragraph.</p>
+      <a href="#" style="color:var(--accent2);">Click me</a>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-green">📋</div>
+      <div class="card-title">Common HTML Tags</div>
+    </div>
+    <div class="points">
+      <div class="point"><div class="point-dot"></div><span><code style="color:var(--accent2)">&lt;h1&gt; to &lt;h6&gt;</code> — Headings (h1 is biggest, h6 is smallest)</span></div>
+      <div class="point"><div class="point-dot"></div><span><code style="color:var(--accent2)">&lt;p&gt;</code> — Paragraph of text</span></div>
+      <div class="point"><div class="point-dot"></div><span><code style="color:var(--accent2)">&lt;img&gt;</code> — Shows an image</span></div>
+      <div class="point"><div class="point-dot"></div><span><code style="color:var(--accent2)">&lt;a&gt;</code> — A clickable link</span></div>
+      <div class="point"><div class="point-dot"></div><span><code style="color:var(--accent2)">&lt;ul&gt; &lt;li&gt;</code> — A bullet point list</span></div>
+      <div class="point"><div class="point-dot"></div><span><code style="color:var(--accent2)">&lt;div&gt;</code> — A box/container to group things</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SECTION 3: CSS -->
+<section id="css">
+  <div class="section-label reveal">Section 3</div>
+  <h2 class="section-title reveal">CSS</h2>
+  <p class="section-intro reveal">If HTML is the skeleton, CSS is the clothes. It makes your website look beautiful — colours, fonts, spacing, and layout.</p>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-purple">🎨</div>
+      <div class="card-title">What is CSS?</div>
+    </div>
+    <p>CSS stands for <strong>Cascading Style Sheets</strong>. You write rules that say: "make this heading red" or "make this button round". Without CSS, every website would just be plain black text on a white background.</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-yellow">💡</div>
+      <div class="card-title">CSS Code Example</div>
+    </div>
+    <div class="code-block">
+<span class="cm">/* Change how the heading looks */</span><br>
+<span class="fn">h1</span> {<br>
+&nbsp;&nbsp;<span class="kw">color</span>: <span class="str">blue</span>;<br>
+&nbsp;&nbsp;<span class="kw">font-size</span>: <span class="str">32px</span>;<br>
+&nbsp;&nbsp;<span class="kw">text-align</span>: <span class="str">center</span>;<br>
+}<br><br>
+<span class="cm">/* Style a button */</span><br>
+<span class="fn">button</span> {<br>
+&nbsp;&nbsp;<span class="kw">background-color</span>: <span class="str">green</span>;<br>
+&nbsp;&nbsp;<span class="kw">color</span>: <span class="str">white</span>;<br>
+&nbsp;&nbsp;<span class="kw">padding</span>: <span class="str">10px 20px</span>;<br>
+&nbsp;&nbsp;<span class="kw">border-radius</span>: <span class="str">8px</span>;<br>
+}
+    </div>
+
+    <div class="demo-box">
+      <div class="demo-label">⬇ Colour Palette Demo — CSS controls these</div>
+      <div class="color-row">
+        <div class="color-swatch" style="background:#3b82f6;">blue</div>
+        <div class="color-swatch" style="background:#22c55e;">green</div>
+        <div class="color-swatch" style="background:#ef4444;">red</div>
+        <div class="color-swatch" style="background:#f59e0b; color:#000;">amber</div>
+        <div class="color-swatch" style="background:#a855f7;">purple</div>
+        <div class="color-swatch" style="background:#ec4899;">pink</div>
+      </div>
+      <p style="color:#888; font-size:0.82rem; margin-top:10px;">All of these colours are set with one CSS line: <code style="color:var(--accent2)">background: [colour];</code></p>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-blue">📐</div>
+      <div class="card-title">What CSS Controls</div>
+    </div>
+    <div class="points">
+      <div class="point"><div class="point-dot"></div><span><strong>Colour</strong> — text colour, background colour, border colour</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>Size</strong> — how big or small elements are</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>Fonts</strong> — which font, how big, bold or italic</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>Spacing</strong> — gaps between elements (margin and padding)</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>Layout</strong> — putting elements side by side or in a grid</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>Animation</strong> — making things move or fade</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SECTION 4: BOOTSTRAP -->
+<section id="bootstrap">
+  <div class="section-label reveal">Section 4</div>
+  <h2 class="section-title reveal">Bootstrap Framework</h2>
+  <p class="section-intro reveal">Bootstrap is a ready-made toolkit. Instead of writing all your CSS yourself, you use Bootstrap's pre-built pieces — like using LEGO blocks instead of carving wood from scratch.</p>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-blue">🧰</div>
+      <div class="card-title">What is Bootstrap?</div>
+    </div>
+    <p>Bootstrap is a free library of ready-made CSS. It was made by Twitter. You just add a class name to your HTML and Bootstrap automatically styles it for you. The most important thing Bootstrap does is make your website look good on phones AND computers automatically — this is called being <strong>responsive</strong>.</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-yellow">💡</div>
+      <div class="card-title">Bootstrap in Action — Buttons</div>
+    </div>
+    <p>With Bootstrap, you just write a class name and you get a styled button instantly:</p>
+    <div class="code-block">
+<span class="cm">&lt;!-- Instead of writing all button CSS yourself --&gt;</span><br>
+<span class="tag">&lt;button</span> <span class="kw">class=</span><span class="str">"btn btn-primary"</span><span class="tag">&gt;</span>Blue Button<span class="tag">&lt;/button&gt;</span><br>
+<span class="tag">&lt;button</span> <span class="kw">class=</span><span class="str">"btn btn-success"</span><span class="tag">&gt;</span>Green Button<span class="tag">&lt;/button&gt;</span><br>
+<span class="tag">&lt;button</span> <span class="kw">class=</span><span class="str">"btn btn-danger"</span><span class="tag">&gt;</span>Red Button<span class="tag">&lt;/button&gt;</span>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">⬇ Bootstrap Buttons Look Like This</div>
+      <div class="bs-demo">
+        <button class="bs-btn bs-btn-primary">btn-primary</button>
+        <button class="bs-btn bs-btn-success">btn-success</button>
+        <button class="bs-btn bs-btn-danger">btn-danger</button>
+        <button class="bs-btn bs-btn-warning">btn-warning</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-green">📱</div>
+      <div class="card-title">Bootstrap Grid — Automatic Layout</div>
+    </div>
+    <p>Bootstrap's grid system divides the page into 12 columns. You tell it how many columns each box should take up:</p>
+    <div class="code-block">
+<span class="cm">&lt;!-- 3 equal columns side by side --&gt;</span><br>
+<span class="tag">&lt;div</span> <span class="kw">class=</span><span class="str">"row"</span><span class="tag">&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="kw">class=</span><span class="str">"col-4"</span><span class="tag">&gt;</span>Column 1<span class="tag">&lt;/div&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="kw">class=</span><span class="str">"col-4"</span><span class="tag">&gt;</span>Column 2<span class="tag">&lt;/div&gt;</span><br>
+&nbsp;&nbsp;<span class="tag">&lt;div</span> <span class="kw">class=</span><span class="str">"col-4"</span><span class="tag">&gt;</span>Column 3<span class="tag">&lt;/div&gt;</span><br>
+<span class="tag">&lt;/div&gt;</span>
+    </div>
+    <div class="demo-box">
+      <div class="demo-label">⬇ 3-Column Grid Result</div>
+      <div class="bs-grid">
+        <div class="bs-col">Column 1</div>
+        <div class="bs-col">Column 2</div>
+        <div class="bs-col">Column 3</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider"/>
+
+<!-- SECTION 5: JAVASCRIPT -->
+<section id="javascript">
+  <div class="section-label reveal">Section 5</div>
+  <h2 class="section-title reveal">JavaScript</h2>
+  <p class="section-intro reveal">JavaScript makes websites interactive. HTML builds the page, CSS styles it, and JavaScript makes it DO things — like respond when you click a button.</p>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-yellow">⚡</div>
+      <div class="card-title">What is JavaScript?</div>
+    </div>
+    <p>JavaScript is a programming language that runs inside the browser. It lets you react to user actions. For example: when someone clicks a button, JavaScript can change text, show a popup, add items to a cart, or fetch new data from the internet — all without reloading the page.</p>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-yellow">💡</div>
+      <div class="card-title">JavaScript Code Example</div>
+    </div>
+    <div class="code-block">
+<span class="cm">// When the button is clicked, run this function</span><br>
+<span class="tag">document</span>.<span class="fn">getElementById</span>(<span class="str">"myBtn"</span>).<span class="fn">addEventListener</span>(<span class="str">"click"</span>, <span class="kw">function</span>() {<br>
+&nbsp;&nbsp;<span class="cm">// Change the text of a paragraph</span><br>
+&nbsp;&nbsp;<span class="tag">document</span>.<span class="fn">getElementById</span>(<span class="str">"myText"</span>).<span class="fn">innerText</span> = <span class="str">"Button was clicked!"</span>;<br>
+});
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-green">🎮</div>
+      <div class="card-title">Live Demo — Interactive Counter</div>
+    </div>
+    <p>This counter below is built with JavaScript. Click the buttons and watch the number change in real time!</p>
+    <div class="demo-box">
+      <div class="demo-label">⬇ Try it — 100% JavaScript powered</div>
+      <span id="js-counter-val">0</span>
+      <div class="js-btns">
+        <button class="js-btn" onclick="changeCount(-1)">− Decrease</button>
+        <button class="js-btn" onclick="changeCount(0)" style="color:var(--accent3)">↺ Reset</button>
+        <button class="js-btn" onclick="changeCount(1)">+ Increase</button>
+      </div>
+      <p style="text-align:center; color:#666; font-size:0.8rem; margin-top:12px;">Each button click runs a JavaScript function that updates the number</p>
+    </div>
+  </div>
+
+  <div class="card reveal">
+    <div class="card-header">
+      <div class="card-icon icon-purple">📚</div>
+      <div class="card-title">Key JavaScript Concepts</div>
+    </div>
+    <div class="points">
+      <div class="point"><div class="point-dot"></div><span><strong>Variables</strong> — Store information, e.g. <code style="color:var(--accent2)">let name = "Alice"</code></span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>Functions</strong> — A block of code you can run anytime by calling its name</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>Events</strong> — Things that happen like click, hover, typing</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>If/Else</strong> — Make decisions: "if the score is above 50, show pass"</span></div>
+      <div class="point"><div class="point-dot"></div><span><strong>DOM</strong> — JavaScript can find and change any HTML element on the page</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Built with <span>HTML · CSS · Bootstrap · JavaScript</span></p>
+  <p style="margin-top:6px; font-size:0.78rem;">Full Stack Developer ePortfolio — Junior Level</p>
+</footer>
+
+<script>
+  // JS Counter Demo
+  let count = 0;
+  function changeCount(action) {
+    if (action === 0) count = 0;
+    else count += action;
+    document.getElementById('js-counter-val').innerText = count;
+  }
+
+  // Scroll reveal animation
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
